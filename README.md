@@ -16,7 +16,7 @@
 cd "C:\deepseek vorkaet\chudo-obuv"
 
 # 1. Проверить настройки подключения в .env
-#    DB_CONNECTION=pgsql, DB_DATABASE=chudo_obuv, DB_USERNAME=postgres, DB_PASSWORD=qwerty123
+#    DB_CONNECTION=pgsql, DB_DATABASE=chudo_obuv, DB_USERNAME=postgres, DB_PASSWORD=<пароль пользователя postgres>
 
 # 2. Создать схему и загрузить данные из Excel-источников
 php artisan migrate:fresh --seed
@@ -32,6 +32,8 @@ php artisan serve
 ```powershell
 C:\php\php.exe artisan serve
 ```
+
+Пароль PostgreSQL указывается в `.env` (`DB_PASSWORD`). Файл `.env` в репозиторий не попадает — при развёртывании скопируйте `.env.example` в `.env` и заполните значения.
 
 ## Демонстрационные учётные записи
 
@@ -67,7 +69,7 @@ C:\php\php.exe artisan serve
 1. Откройте **pgAdmin 4** (`C:\postrges\pgAdmin 4`).
 2. Если сервера нет в списке — правой кнопкой по **Servers → Register → Server**.
 3. Вкладка **General**: Name — `Чудо Обувь`.
-4. Вкладка **Connection**: Host — `127.0.0.1`, Port — `5432`, Maintenance database — `chudo_obuv`, Username — `postgres`, Password — `qwerty123`.
+4. Вкладка **Connection**: Host — `127.0.0.1`, Port — `5432`, Maintenance database — `chudo_obuv`, Username — `postgres`, Password — пароль пользователя `postgres` (он же указан в `.env`).
 5. База `chudo_obuv` → **Schemas → public → Tables**: `users`, `products`, `stock_items`, `orders`, `order_items`, `cart_items` и справочники.
 
 ## Как данные попали в базу
